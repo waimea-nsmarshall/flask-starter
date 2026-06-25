@@ -32,7 +32,7 @@ def show_welcome():
 # Creature list page - Show all the creatures
 #-----------------------------------------------------------
 @app.get("/creatures")
-def show_all_creatures():
+def show_all_tasks():
     with connect_db() as db:
         sql = """
             SELECT id, species, name

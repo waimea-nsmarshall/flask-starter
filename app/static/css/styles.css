@@ -34,9 +34,8 @@ main {
     max-width: 60rem;
     margin-inline: auto;
     padding: 1rem;
+
 }
-
-
 /* Header & Nav -----------------------------------------------*/
 
 body > header {
@@ -72,6 +71,7 @@ main > h1.welcome {
     font-size: 5rem;
     text-align: center;
     margin-block: 5rem;
+
 }
 
 
@@ -79,6 +79,8 @@ main > h2 {
     font-size: 2rem;
     text-align: center;
     margin-block: 2rem;
+
+
 }
 
 

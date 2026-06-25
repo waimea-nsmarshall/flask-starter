@@ -17,22 +17,24 @@
 
 class CreatureTable:
 
-    NAME = "creatures"
+    NAME = "tasks"
 
     SCHEMA = """
-        CREATE TABLE creatures (
-            id      INTEGER PRIMARY KEY AUTOINCREMENT,
-            species TEXT NOT NULL,
-            name    TEXT NOT NULL
+        CREATE TABLE tasks (
+            id       INTEGER PRIMARY KEY AUTOINCREMENT,
+            name     TEXT NOT NULL,
+            priority INTEGER NOT NULL DEFAULT 3,
+            complete INTEGER NOT NULL DEFAULT 0
         )
     """
 
     SEED_DATA = """
-        INSERT INTO creatures (species, name)
+        INSERT INTO tasks (complete, priority, name)
         VALUES
-            ("Dragon",  "Pippa"),
-            ("Unicorn", "Barry"),
-            ("Vampire", "Helen")
+            ("0",  "3", "play the finals w me"),
+            ("0",  "4", "have a weird name"),
+            ("0",  "5", "be nice"),
+            ("0",  "1", "be cool")
     """
 
 # Add more table classes here...
