@@ -9,5 +9,45 @@
 
     <h1 class="welcome">Hello!</h1>
 
-{% endblock %}
 
+
+    <h2>Your To Do List!!</h2>
+
+    <section id="lists">
+
+        {% for list in lists %}
+
+            <div class="list">
+                <h3>{{ list.name }}</h3>
+                <p>Species: <strong>{{ creature.species }}</strong></p>
+            </div>
+
+        {% else %}
+
+            <p>You have nothing to do!</p>
+            <p>Maybe add something to your to-do list?</p>
+
+        {% endfor %}
+
+    </section>
+
+    <h2>New Task</h2>
+    <form method="post" action="/creature/new"> 
+    <form>
+        <label> 
+          Task Name
+          <input type ="text" name="name" required>
+        
+        </label>
+
+         <label> 
+          Priority
+          <input type ="text" name="priority" required>
+        
+        </label>
+    
+       <button> Add Creature</button>
+    </form>
+
+
+{% endblock %}

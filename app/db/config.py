@@ -15,7 +15,7 @@
 #     SEED_DATA = "INSERT INTO name (...)" or None
 #----------------------------------------------------------------------------
 
-class CreatureTable:
+class TodoTable:
 
     NAME = "tasks"
 
@@ -31,12 +31,34 @@ class CreatureTable:
     SEED_DATA = """
         INSERT INTO tasks (complete, priority, name)
         VALUES
-            ("0",  "3", "play the finals w me"),
+            ("0",  "3", "spread love"),
             ("0",  "4", "have a weird name"),
             ("0",  "5", "be nice"),
             ("0",  "1", "be cool")
     """
 
+
+class CompleteTable:
+
+    NAME = "Ctasks"
+
+    SCHEMA = """
+        CREATE TABLE Ctasks (
+            id       INTEGER PRIMARY KEY AUTOINCREMENT,
+            name     TEXT NOT NULL,
+            priority INTEGER NOT NULL DEFAULT 3,
+            complete INTEGER NOT NULL DEFAULT 0
+        )
+    """
+
+    SEED_DATA = """
+        INSERT INTO Ctasks (complete, priority, name)
+        VALUES
+            ("0",  "3", "spread love"),
+            ("0",  "4", "have a weird name"),
+            ("0",  "5", "be nice"),
+            ("0",  "1", "be cool")
+    """
 # Add more table classes here...
 
 
@@ -57,7 +79,8 @@ class CreatureTable:
 #----------------------------------------------------------------------------
 
 TABLES = [
-    CreatureTable,
+    TodoTable,
+    CompleteTable,
     # Add more tables here...
 ]
 
