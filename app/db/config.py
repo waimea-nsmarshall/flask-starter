@@ -47,7 +47,7 @@ class CompleteTable:
             id       INTEGER PRIMARY KEY AUTOINCREMENT,
             name     TEXT NOT NULL,
             priority INTEGER NOT NULL DEFAULT 3,
-            complete INTEGER NOT NULL DEFAULT 0
+            complete INTEGER NOT NULL DEFAULT 1
         )
     """
 

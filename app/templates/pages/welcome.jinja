@@ -15,11 +15,12 @@
 
     <section id="lists">
 
-        {% for list in lists %}
+        {% for task in tasks %}
 
             <div class="list">
-                <h3>{{ list.name }}</h3>
-                <p>Species: <strong>{{ creature.species }}</strong></p>
+                <h3>{{ task.name }}</h3>
+                <p>Name: <strong>{{ task.name }}</strong></p>
+                <p>Priority: <strong>{{ task.priority }}</strong></p>
             </div>
 
         {% else %}
@@ -31,9 +32,10 @@
 
     </section>
 
+
+
     <h2>New Task</h2>
-    <form method="post" action="/creature/new"> 
-    <form>
+    <form method="post" action="/task/new"> 
         <label> 
           Task Name
           <input type ="text" name="name" required>
@@ -42,11 +44,11 @@
 
          <label> 
           Priority
-          <input type ="text" name="priority" required>
+          <input type ="number" name="priority" required>
         
         </label>
     
-       <button> Add Creature</button>
+       <button> Add Task</button>
     </form>
 
 

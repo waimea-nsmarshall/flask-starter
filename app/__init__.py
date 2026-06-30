@@ -31,17 +31,17 @@ def show_welcome():
 #-----------------------------------------------------------
 # Creature list page - Show all the creatures
 #-----------------------------------------------------------
-@app.get("/creatures")
+@app.get("/tasks")
 def show_all_tasks():
     with connect_db() as db:
         sql = """
-            SELECT id, species, name
-            FROM creatures
+            SELECT priority, name
+            FROM tasks
         """
         params = ()
-        creatures = db.execute(sql, params).fetchall()
+        tasks = db.execute(sql, params).fetchall()
 
-        return render_template("pages/creature_list.jinja", creatures=creatures)
+        return render_template("pages/welcome.jinja", tasks=tasks)
 
 
 #-----------------------------------------------------------
@@ -56,6 +56,41 @@ def show_help():
     flash("Error test message", "error")
 
     return render_template("pages/help.jinja")
+
+
+#-----------------------------------------------------------
+# New Task Form
+#-----------------------------------------------------------
+@app.get("/task/new")
+def show_task_form():
+    return render_template("pages/welcome.jinja")
+
+#-----------------------------------------------------------
+# Handle the Task Form Data
+#-----------------------------------------------------------
+@app.post("/task/new")
+def process_task_form():
+    # Get the form data
+    priority = request.form.get("priority", "unknown").strip()
+    name = request.form.get("name", "unknown").strip()
+
+    # Connect to the DB
+    with connect_db() as db:
+        sql = """
+             INSERT INTO tasks (priority, name)
+             VALUES (?, ?)
+        """
+        params = (priority, name)
+
+        # Run the query
+        db.execute(sql, params)
+
+
+        flash (f"{name} added successfully")
+
+        return redirect("/tasks")
+
+
 
 
 #===========================================================
