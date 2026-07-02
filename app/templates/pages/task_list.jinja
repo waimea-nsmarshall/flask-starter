@@ -13,14 +13,17 @@
 
     <h2>Your To Do List!!</h2>
 
-    <section id="lists">
+    <section id="tasks">
 
         {% for task in tasks %}
 
-            <div class="list">
+            <div class="task {% if task.complete == 1 %} done {% endif %} ">
                 <h3>{{ task.name }}</h3>
-                <p>Name: <strong>{{ task.name }}</strong></p>
                 <p>Priority: <strong>{{ task.priority }}</strong></p>
+              
+                {% if task.complete %} 🗹 {% else %} ☐ {% endif %}
+
+                 <p><a href="/task/{{task.id}}/delete">Delete</a></p>
             </div>
 
         {% else %}

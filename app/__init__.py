@@ -21,27 +21,19 @@ app = Flask(__name__)
 #===========================================================
 
 #-----------------------------------------------------------
-# Welcome page
-#-----------------------------------------------------------
-@app.get("/")
-def show_welcome():
-    return render_template("pages/welcome.jinja")
-
-
-#-----------------------------------------------------------
 # Creature list page - Show all the creatures
 #-----------------------------------------------------------
-@app.get("/tasks")
+@app.get("/")
 def show_all_tasks():
     with connect_db() as db:
         sql = """
-            SELECT priority, name
+            SELECT id, priority, name, complete
             FROM tasks
         """
         params = ()
         tasks = db.execute(sql, params).fetchall()
 
-        return render_template("pages/welcome.jinja", tasks=tasks)
+        return render_template("pages/task_list.jinja", tasks=tasks)
 
 
 #-----------------------------------------------------------
@@ -89,6 +81,27 @@ def process_task_form():
         flash (f"{name} added successfully")
 
         return redirect("/tasks")
+
+
+
+#-----------------------------------------------------------
+# Task deletion - Delete a Task via ID
+#-----------------------------------------------------------
+@app.get("/task/<int:id>/delete")
+def delete_a_task(id):
+    with connect_db() as db:
+        # Delete the task using its ID
+        sql = """
+            DELETE FROM tasks
+            WHERE id=?
+        """
+        params = (id,)
+        db.execute(sql, params)
+
+        # Back to the list
+        flash("Task deleted", "success")
+        return redirect("/tasks")
+
 
 
 

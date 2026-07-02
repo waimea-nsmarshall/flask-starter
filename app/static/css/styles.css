@@ -86,7 +86,7 @@ main > h2 {
 
 /* Creature List --------------------------------------------------*/
 
-#creatures {
+#tasks {
     display: grid;
     gap: 2rem;
     grid-template-columns: 1fr;
@@ -99,7 +99,7 @@ main > h2 {
         grid-template-columns: 1fr 1fr 1fr;
     }
 
-    .creature {
+    .task {
         padding: 1rem;
 
         background-color: var(--back-col-dark);
@@ -108,6 +108,10 @@ main > h2 {
 
         h3 {
             color: var(--accent-col);
+        }
+
+        &.done {
+            opacity: 0.5;
         }
     }
 }
